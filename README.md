@@ -1,6 +1,6 @@
-# proyek-bkpp-kelompok
+# Project BKPP Kelompok 3
 
-Proyek Mata Kuliah Berpikir Komputasional dan Pengenalan Pemrograman (BKPP)
+Project Mata Kuliah Berpikir Komputasional dan Pengenalan Pemrograman (BKPP)
 
 Di sini kami atas nama **Kelompok 3** dengan anggota:
 1. Muhammad Rabi Zahran Diaz
