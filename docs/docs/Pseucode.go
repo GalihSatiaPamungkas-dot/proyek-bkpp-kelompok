@@ -89,7 +89,8 @@ ALGORITMA
                         status <- "AMAN"
                     ENDIF
 
-                    Tampilkan nama, kategori, stok, harga, nilai_item, status
+                    Tampilkan nama_barang[i], kategori_barang[i], stok_barang[i],
+          harga_barang[i], nilai_item, status
                 ENDFOR
 
                 Tampilkan jumlah_item
