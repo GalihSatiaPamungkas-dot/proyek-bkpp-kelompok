@@ -1,31 +1,31 @@
 PROGRAM SISTEM_INVENTORI_TOKO
 
 KAMUS
-    nama_barang     : array [0..49] of string
-    kategori_barang : array [0..49] of string
-    stok_barang     : array [0..49] of integer
-    harga_barang    : array [0..49] of real
+    namaBarang     : array [0..49] of string
+    kategoriBarang : array [0..49] of string
+    stokBarang     : array [0..49] of integer
+    hargaBarang    : array [0..49] of real
 
-    jumlah_item       : integer
-    pilihan           : integer
-    i                 : integer
-    jalan             : boolean
-    nama_baru         : string
-    kategori_baru     : string
-    stok_baru         : integer
-    harga_baru        : real
-    target            : string
-    perubahan         : integer
-    ditemukan         : boolean
-    nilai_item        : real
-    total_nilai       : real
-    harga_tertinggi   : real
-    jumlah_menipis    : integer
-    jumlah_habis      : integer
-    status            : string
+    jumlahItem     : integer
+    jalan          : boolean
+    pilihan        : integer
+    nama           : string
+    kategori       : string
+    stok           : integer
+    harga          : real
+    totalNilai     : real
+    hargaTertinggi : real
+    jumlahMenipis  : integer
+    jumlahHabis    : integer
+    nilaiItem      : real
+    status         : string
+    target         : string
+    perubahan      : integer
+    ditemukan      : boolean
+    i              : integer
 
 ALGORITMA
-    jumlah_item <- 0
+    jumlahItem <- 0
     jalan <- true
 
     WHILE jalan = true DO
@@ -33,53 +33,52 @@ ALGORITMA
         INPUT pilihan
 
         IF pilihan = 1 THEN
-            INPUT nama_baru, kategori_baru, stok_baru, harga_baru
-            nama_barang[jumlah_item] <- nama_baru
-            kategori_barang[jumlah_item] <- kategori_baru
-            stok_barang[jumlah_item] <- stok_baru
-            harga_barang[jumlah_item] <- harga_baru
-            jumlah_item <- jumlah_item + 1
+            INPUT nama, kategori, stok, harga
+            namaBarang[jumlahItem] <- nama
+            kategoriBarang[jumlahItem] <- kategori
+            stokBarang[jumlahItem] <- stok
+            hargaBarang[jumlahItem] <- harga
+            jumlahItem <- jumlahItem + 1
 
         ELSE IF pilihan = 2 THEN
-            total_nilai <- 0
-            harga_tertinggi <- 0
-            jumlah_menipis <- 0
-            jumlah_habis <- 0
+            totalNilai <- 0
+            hargaTertinggi <- 0
+            jumlahMenipis <- 0
+            jumlahHabis <- 0
 
-            FOR i <- 0 TO jumlah_item - 1 DO
-                nilai_item <- stok_barang[i] * harga_barang[i]
-                total_nilai <- total_nilai + nilai_item
+            FOR i <- 0 TO jumlahItem - 1 DO
+                nilaiItem <- stokBarang[i] * hargaBarang[i]
+                totalNilai <- totalNilai + nilaiItem
 
-                IF i = 0 OR harga_barang[i] > harga_tertinggi THEN
-                    harga_tertinggi <- harga_barang[i]
+                IF i = 0 OR hargaBarang[i] > hargaTertinggi THEN
+                    hargaTertinggi <- hargaBarang[i]
                 ENDIF
 
-                IF stok_barang[i] = 0 THEN
+                status <- "AMAN"
+                IF stokBarang[i] = 0 THEN
                     status <- "HABIS"
-                    jumlah_habis <- jumlah_habis + 1
-                ELSE IF stok_barang[i] <= 5 THEN
+                    jumlahHabis <- jumlahHabis + 1
+                ELSE IF stokBarang[i] <= 5 THEN
                     status <- "MENIPIS"
-                    jumlah_menipis <- jumlah_menipis + 1
-                ELSE
-                    status <- "AMAN"
+                    jumlahMenipis <- jumlahMenipis + 1
                 ENDIF
 
-                Tampilkan nama_barang[i], kategori_barang[i], stok_barang[i], harga_barang[i], nilai_item, status
+                Tampilkan i + 1, namaBarang[i], kategoriBarang[i], stokBarang[i], hargaBarang[i], nilaiItem, status
             ENDFOR
 
-            Tampilkan jumlah_item, jumlah_habis, jumlah_menipis, harga_tertinggi, total_nilai
+            Tampilkan jumlahItem, jumlahHabis, jumlahMenipis, hargaTertinggi, totalNilai
 
         ELSE IF pilihan = 3 THEN
             INPUT target
             ditemukan <- false
 
-            FOR i <- 0 TO jumlah_item - 1 DO
-                IF nama_barang[i] = target THEN
+            FOR i <- 0 TO jumlahItem - 1 DO
+                IF namaBarang[i] = target THEN
                     ditemukan <- true
                     INPUT perubahan
-                    stok_barang[i] <- stok_barang[i] + perubahan
-                    Tampilkan stok_barang[i]
-                    HENTIKAN perulangan pencarian
+                    stokBarang[i] <- stokBarang[i] + perubahan
+                    Tampilkan namaBarang[i], stokBarang[i]
+                    BREAK
                 ENDIF
             ENDFOR
 
